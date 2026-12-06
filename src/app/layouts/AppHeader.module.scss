@@ -1,0 +1,67 @@
+@use '../../styles/tokens' as *;
+@use '../../styles/mixins' as *;
+
+.header {
+  height: $header-height;
+  min-height: $header-height;
+  background-color: $color-surface;
+  border-bottom: 1px solid $color-border;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 18px;
+  gap: 16px;
+}
+
+.left {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 14px;
+  color: $color-primary;
+  white-space: nowrap;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.navLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: $radius-md;
+  font-size: 13px;
+  font-weight: 500;
+  color: $color-text-secondary;
+  transition: background-color 0.15s ease, color 0.15s ease;
+  @include focus-ring;
+
+  &:hover {
+    background-color: $color-surface-muted;
+    color: $color-text-primary;
+  }
+}
+
+.active {
+  background-color: $color-primary-light;
+  color: $color-primary;
+  font-weight: 600;
+}
+
+.right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}

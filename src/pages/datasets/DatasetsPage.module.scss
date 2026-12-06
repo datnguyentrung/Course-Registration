@@ -1,0 +1,29 @@
+@use '../../styles/tokens' as *;
+
+.page {
+  padding: 20px 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: $color-text-primary;
+}
+
+.subtitle {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: $color-text-secondary;
+}

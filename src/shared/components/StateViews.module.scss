@@ -1,0 +1,53 @@
+@use '../../styles/tokens' as *;
+
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 36px 24px;
+  gap: 10px;
+  color: $color-text-secondary;
+}
+
+.icon {
+  color: $color-text-muted;
+}
+
+.errorIcon {
+  color: $color-schedule-conflict;
+}
+
+.title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: $color-text-primary;
+}
+
+.description {
+  margin: 0;
+  max-width: 460px;
+  font-size: 13px;
+  color: $color-text-secondary;
+}
+
+.actions {
+  margin-top: 6px;
+  display: flex;
+  gap: 8px;
+}
+
+.spinner {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}

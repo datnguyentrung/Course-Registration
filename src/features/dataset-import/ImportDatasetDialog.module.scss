@@ -1,0 +1,142 @@
+@use '../../styles/tokens' as *;
+
+.dropzone {
+  border: 2px dashed $color-border-strong;
+  border-radius: $radius-lg;
+  padding: 20px;
+  text-align: center;
+  background-color: $color-background;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+
+  &:hover,
+  &.active {
+    border-color: $color-primary;
+    background-color: $color-primary-light;
+  }
+}
+
+.dropzoneTitle {
+  margin: 8px 0 4px;
+  font-weight: 600;
+  color: $color-text-primary;
+}
+
+.dropzoneSub {
+  margin: 0;
+  font-size: 12px;
+  color: $color-text-secondary;
+}
+
+.fileInput {
+  display: none;
+}
+
+.section {
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.statBox {
+  background-color: $color-background;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+  padding: 8px 10px;
+}
+
+.statLabel {
+  font-size: 11px;
+  color: $color-text-secondary;
+}
+
+.statValue {
+  font-size: 15px;
+  font-weight: 700;
+  color: $color-text-primary;
+}
+
+.issueList {
+  max-height: 180px;
+  overflow-y: auto;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.errorBox {
+  background-color: $color-primary-light;
+  border-color: $color-primary-border;
+}
+
+.warningBox {
+  background-color: $color-warning-bg;
+  border-color: $color-warning-border;
+}
+
+.issueItem {
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.issueLoc {
+  font-family: $font-family-mono;
+  font-size: 11px;
+  color: $color-text-secondary;
+}
+
+.conflictBox {
+  border: 1px solid $color-warning-border;
+  background-color: $color-warning-bg;
+  border-radius: $radius-md;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.radioRow {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.radioLabel {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.fieldRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.input {
+  height: 32px;
+  padding: 0 10px;
+  border: 1px solid $color-border-strong;
+  border-radius: $radius-sm;
+  background-color: $color-surface;
+}

@@ -1,0 +1,46 @@
+@use '../../styles/tokens' as *;
+
+.tableWrap {
+  background-color: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $radius-lg;
+  overflow: hidden;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+
+  th,
+  td {
+    padding: 10px 14px;
+    border-bottom: 1px solid $color-border;
+    text-align: left;
+  }
+
+  th {
+    background-color: $color-background;
+    font-weight: 600;
+    color: $color-text-secondary;
+    font-size: 12px;
+  }
+
+  tr:last-child td {
+    border-bottom: none;
+  }
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.renameInput {
+  height: 28px;
+  padding: 0 8px;
+  border: 1px solid $color-primary;
+  border-radius: $radius-sm;
+  min-width: 220px;
+}

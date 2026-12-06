@@ -1,0 +1,103 @@
+@use '../../styles/tokens' as *;
+
+.page {
+  padding: 20px 24px;
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.subtitle {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: $color-text-secondary;
+}
+
+.card {
+  background-color: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $radius-lg;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.cardTitle {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.input {
+  height: 32px;
+  padding: 0 10px;
+  border: 1px solid $color-border-strong;
+  border-radius: $radius-sm;
+  background-color: $color-surface;
+}
+
+.periodGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 8px;
+}
+
+.periodItem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+  background-color: $color-background;
+}
+
+.periodNum {
+  font-weight: 600;
+  min-width: 48px;
+  font-size: 12px;
+}
+
+.timeInput {
+  height: 28px;
+  padding: 0 6px;
+  border: 1px solid $color-border-strong;
+  border-radius: $radius-sm;
+  width: 82px;
+  font-family: $font-family-mono;
+  font-size: 12px;
+}
+
+.alert {
+  padding: 10px 12px;
+  border-radius: $radius-md;
+  font-size: 12px;
+}
+
+.alertWarn {
+  background-color: $color-warning-bg;
+  border: 1px solid $color-warning-border;
+  color: $color-warning-text;
+}
+
+.alertErr {
+  background-color: $color-primary-light;
+  border: 1px solid $color-primary-border;
+  color: $color-schedule-conflict-border;
+}

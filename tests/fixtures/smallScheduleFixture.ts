@@ -1,0 +1,168 @@
+import type { DatasetFile } from '../../src/domain/models';
+
+/**
+ * Small deterministic mock dataset fixture for brute-force CSP oracle and edge-case testing.
+ */
+export const SMALL_SCHEDULE_FIXTURE: DatasetFile = {
+  schemaVersion: 1,
+  dataset: {
+    id: 'mock-small-fixture',
+    name: 'Mock Small Schedule Fixture',
+    semesterCode: '20262-MOCK',
+    timezone: 'Asia/Ho_Chi_Minh',
+    startDate: '2027-01-11',
+    endDate: '2027-01-31',
+  },
+  periodDefinitions: null,
+  subjects: [
+    { code: 'SUBJ_A', name: 'Môn A', credits: 3 },
+    { code: 'SUBJ_B', name: 'Môn B', credits: 3 },
+    { code: 'SUBJ_C', name: 'Môn C', credits: 2 },
+  ],
+  groups: [
+    {
+      id: 'SUBJ_A:1:-',
+      subjectCode: 'SUBJ_A',
+      group: '1',
+      subgroup: null,
+      className: 'D23',
+      sourceG: 50,
+      sourceH: 50,
+      roomText: '101-A',
+      locationText: 'CS1',
+      scheduleRules: [
+        {
+          id: 'r-a1',
+          weekday: 1,
+          periodStart: 1,
+          periodEnd: 2,
+          teacher: 'GV. An',
+          startDate: '2027-01-11',
+          endDate: '2027-01-25',
+          recurrence: 'WEEKLY',
+          type: 'THEORY',
+        },
+      ],
+    },
+    {
+      id: 'SUBJ_A:2:-',
+      subjectCode: 'SUBJ_A',
+      group: '2',
+      subgroup: null,
+      className: 'D23',
+      sourceG: 50,
+      sourceH: 50,
+      roomText: '102-A',
+      locationText: 'CS1',
+      scheduleRules: [
+        {
+          id: 'r-a2',
+          weekday: 2,
+          periodStart: 1,
+          periodEnd: 2,
+          teacher: 'GV. Bình',
+          startDate: '2027-01-12',
+          endDate: '2027-01-26',
+          recurrence: 'WEEKLY',
+          type: 'THEORY',
+        },
+      ],
+    },
+    {
+      id: 'SUBJ_B:1:-',
+      subjectCode: 'SUBJ_B',
+      group: '1',
+      subgroup: null,
+      className: 'D23',
+      sourceG: 50,
+      sourceH: 50,
+      roomText: '201-B',
+      locationText: 'CS1',
+      scheduleRules: [
+        {
+          id: 'r-b1',
+          weekday: 1,
+          periodStart: 2,
+          periodEnd: 3, // overlaps SUBJ_A:1:- on period 2!
+          teacher: 'GV. Chi',
+          startDate: '2027-01-11',
+          endDate: '2027-01-25',
+          recurrence: 'WEEKLY',
+          type: 'THEORY',
+        },
+      ],
+    },
+    {
+      id: 'SUBJ_B:2:-',
+      subjectCode: 'SUBJ_B',
+      group: '2',
+      subgroup: null,
+      className: 'D23',
+      sourceG: 50,
+      sourceH: 50,
+      roomText: '202-B',
+      locationText: 'CS1',
+      scheduleRules: [
+        {
+          id: 'r-b2',
+          weekday: 1,
+          periodStart: 3,
+          periodEnd: 4, // adjacent to SUBJ_A:1:- (1-2 vs 3-4 -> no conflict)
+          teacher: 'GV. Dũng',
+          startDate: '2027-01-11',
+          endDate: '2027-01-25',
+          recurrence: 'WEEKLY',
+          type: 'THEORY',
+        },
+      ],
+    },
+    {
+      id: 'SUBJ_C:1:-',
+      subjectCode: 'SUBJ_C',
+      group: '1',
+      subgroup: null,
+      className: 'D23',
+      sourceG: 50,
+      sourceH: 50,
+      roomText: '301-C',
+      locationText: 'CS1',
+      scheduleRules: [
+        {
+          id: 'r-c1',
+          weekday: 6, // Saturday
+          periodStart: 13,
+          periodEnd: 14, // Evening
+          teacher: 'GV. An',
+          startDate: '2027-01-16',
+          endDate: '2027-01-30',
+          recurrence: 'WEEKLY',
+          type: 'PRACTICE',
+        },
+      ],
+    },
+    {
+      id: 'SUBJ_C:2:-',
+      subjectCode: 'SUBJ_C',
+      group: '2',
+      subgroup: null,
+      className: 'D23',
+      sourceG: 50,
+      sourceH: 50,
+      roomText: '302-C',
+      locationText: 'CS1',
+      scheduleRules: [
+        {
+          id: 'r-c2',
+          weekday: 2,
+          periodStart: 3,
+          periodEnd: 4,
+          teacher: 'GV. Em',
+          startDate: '2027-01-12',
+          endDate: '2027-01-26',
+          recurrence: 'WEEKLY',
+          type: 'PRACTICE',
+        },
+      ],
+    },
+  ],
+};

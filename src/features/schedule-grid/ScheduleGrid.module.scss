@@ -1,0 +1,355 @@
+@use '../../styles/tokens' as *;
+@use '../../styles/mixins' as *;
+
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  background-color: $color-surface;
+}
+
+.controlsBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 12px;
+  border-bottom: 1px solid $color-border;
+  background-color: $color-background;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.controlsGroup {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.modeGroup {
+  display: inline-flex;
+  border: 1px solid $color-border-strong;
+  border-radius: $radius-sm;
+  overflow: hidden;
+  background-color: $color-surface;
+}
+
+.modeBtn {
+  height: 26px;
+  padding: 0 10px;
+  border: none;
+  border-right: 1px solid $color-border;
+  background: transparent;
+  font-size: 11px;
+  font-weight: 500;
+  color: $color-text-secondary;
+  cursor: pointer;
+
+  &:last-child {
+    border-right: none;
+  }
+
+  &:hover {
+    background-color: $color-surface-muted;
+  }
+}
+
+.modeActive {
+  background-color: $color-primary;
+  color: #ffffff;
+
+  &:hover {
+    background-color: $color-primary-hover;
+  }
+}
+
+.legend {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  color: $color-text-secondary;
+}
+
+.legendItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.swatch {
+  width: 11px;
+  height: 11px;
+  border-radius: 2px;
+  border: 1px solid rgba(15, 23, 42, 0.15);
+}
+
+.incompleteBanner {
+  margin: 10px 12px;
+  padding: 10px 14px;
+  border-radius: $radius-md;
+  background-color: $color-warning-bg;
+  border: 1px solid $color-warning-border;
+  color: $color-warning-text;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 12px;
+}
+
+.previewBanner {
+  padding: 6px 12px;
+  background-color: $color-info-bg;
+  border-bottom: 1px solid $color-info-border;
+  color: $color-info-text;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.scrollArea {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 8px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  @include thin-scrollbar;
+}
+
+.gridRow {
+  display: flex;
+  align-items: flex-start;
+  width: max-content;
+}
+
+.hourAxis {
+  position: sticky;
+  left: 0;
+  z-index: 10;
+  background-color: $color-surface;
+  border-right: 1px solid $color-border-strong;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+
+.hourAxisTopSpacer {
+  border-bottom: 1px solid $color-border;
+  background-color: $color-background;
+}
+
+.hourCell {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+  padding-right: 5px;
+  padding-top: 1px;
+  font-size: 10px;
+  font-family: $font-family-mono;
+  color: $color-text-secondary;
+  border-bottom: 1px solid $color-border;
+  position: relative;
+}
+
+.weekCard {
+  display: flex;
+  flex-direction: column;
+  border-right: 2px solid $color-text-secondary;
+  flex-shrink: 0;
+
+  &:last-child {
+    border-right: 1px solid $color-border-strong;
+  }
+}
+
+.weekMeta {
+  height: 18px;
+  background-color: $color-surface-muted;
+  border-top: 1px solid $color-border;
+  border-bottom: 1px solid $color-border;
+  font-size: 10px;
+  font-weight: 600;
+  color: $color-text-secondary;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 4px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.dayHeaders {
+  display: flex;
+  background-color: $color-primary;
+  color: #ffffff;
+}
+
+.dayHeaderCell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-right: 1px solid rgba(255, 255, 255, 0.25);
+  font-weight: 700;
+  font-size: 11px;
+  line-height: 1.1;
+
+  &:last-child {
+    border-right: none;
+  }
+}
+
+.dayHeaderSub {
+  font-size: 9px;
+  font-weight: 400;
+  opacity: 0.9;
+}
+
+.weekBody {
+  display: flex;
+  position: relative;
+}
+
+.dayColumn {
+  position: relative;
+  border-right: 1px solid $color-border;
+  background-color: $color-schedule-empty;
+
+  &:last-child {
+    border-right: none;
+  }
+}
+
+.dayInactive {
+  background-color: $color-schedule-inactive;
+}
+
+.hourGridLine {
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-top: 1px solid $color-border;
+  pointer-events: none;
+}
+
+.separatorLine {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background-color: $color-time-separator;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.block {
+  position: absolute;
+  left: 1px;
+  right: 1px;
+  border-radius: 2px;
+  cursor: pointer;
+  z-index: 3;
+  overflow: hidden;
+  transition: filter 0.1s ease;
+
+  &:hover {
+    filter: brightness(0.95);
+    z-index: 4;
+  }
+}
+
+.blockSelected {
+  background-color: $color-schedule-selected;
+  border: 1px solid $color-schedule-selected-border;
+}
+
+.blockConflict {
+  background-color: $color-schedule-conflict;
+  border: 1px solid $color-schedule-conflict-border;
+}
+
+.blockPreviewOk {
+  position: absolute;
+  left: 1px;
+  right: 1px;
+  border: 2px dashed #1D4ED8;
+  background-color: rgba(59, 130, 246, 0.22);
+  border-radius: 2px;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.blockPreviewConflict {
+  position: absolute;
+  left: 1px;
+  right: 1px;
+  border: 2px dashed #B91C1C;
+  background-color: rgba(239, 68, 68, 0.32);
+  border-radius: 2px;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.tooltip {
+  position: fixed;
+  z-index: $z-popover;
+  background-color: $color-text-primary;
+  color: #ffffff;
+  padding: 8px 10px;
+  border-radius: $radius-md;
+  font-size: 11px;
+  line-height: 1.45;
+  max-width: 280px;
+  pointer-events: none;
+  box-shadow: $shadow-md;
+}
+
+.popover {
+  position: fixed;
+  z-index: $z-popover + 5;
+  background-color: $color-surface;
+  border: 1px solid $color-border-strong;
+  border-radius: $radius-lg;
+  box-shadow: $shadow-lg;
+  width: 340px;
+  max-height: 360px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.popoverHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  background-color: $color-background;
+  border-bottom: 1px solid $color-border;
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.popoverBody {
+  padding: 10px 12px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 12px;
+  @include thin-scrollbar;
+}
+
+.popoverEntry {
+  padding: 8px;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+  background-color: $color-background;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}

@@ -1,0 +1,67 @@
+@use '../../styles/tokens' as *;
+@use '../../styles/mixins' as *;
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: $radius-md;
+  border: 1px solid transparent;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  white-space: nowrap;
+  @include focus-ring;
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.sm {
+  height: 28px;
+  padding: 0 10px;
+  font-size: 12px;
+}
+
+.md {
+  height: 34px;
+  padding: 0 14px;
+  font-size: 13px;
+}
+
+.primary {
+  background-color: $color-primary;
+  color: #ffffff;
+  &:hover:not(:disabled) {
+    background-color: $color-primary-hover;
+  }
+}
+
+.secondary {
+  background-color: $color-surface;
+  color: $color-text-primary;
+  border-color: $color-border-strong;
+  &:hover:not(:disabled) {
+    background-color: $color-surface-muted;
+  }
+}
+
+.ghost {
+  background-color: transparent;
+  color: $color-text-secondary;
+  &:hover:not(:disabled) {
+    background-color: $color-surface-muted;
+    color: $color-text-primary;
+  }
+}
+
+.danger {
+  background-color: $color-schedule-conflict;
+  color: #ffffff;
+  &:hover:not(:disabled) {
+    background-color: $color-schedule-conflict-border;
+  }
+}

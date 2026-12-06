@@ -1,0 +1,432 @@
+@use '../../styles/tokens' as *;
+@use '../../styles/mixins' as *;
+
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  background-color: $color-surface;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 12px;
+  border-bottom: 1px solid $color-border;
+  background-color: $color-background;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.toolbarGroup {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.searchWrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.searchIcon {
+  position: absolute;
+  left: 8px;
+  color: $color-text-muted;
+  pointer-events: none;
+}
+
+.searchInput {
+  height: 28px;
+  padding: 0 10px 0 28px;
+  border: 1px solid $color-border-strong;
+  border-radius: $radius-sm;
+  background-color: $color-surface;
+  width: 240px;
+  font-size: 12px;
+  @include focus-ring;
+}
+
+.filterSelect {
+  height: 28px;
+  padding: 0 8px;
+  border: 1px solid $color-border-strong;
+  border-radius: $radius-sm;
+  background-color: $color-surface;
+  font-size: 12px;
+}
+
+.filterChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 26px;
+  padding: 0 9px;
+  border-radius: $radius-sm;
+  border: 1px solid $color-border-strong;
+  background-color: $color-surface;
+  font-size: 11px;
+  font-weight: 500;
+  color: $color-text-secondary;
+  cursor: pointer;
+
+  &:hover {
+    background-color: $color-surface-muted;
+  }
+}
+
+.filterChipActive {
+  background-color: $color-primary-light;
+  border-color: $color-primary;
+  color: $color-primary;
+  font-weight: 600;
+}
+
+.modeGroup {
+  display: inline-flex;
+  border: 1px solid $color-border-strong;
+  border-radius: $radius-sm;
+  overflow: hidden;
+  background-color: $color-surface;
+}
+
+.modeBtn {
+  height: 26px;
+  padding: 0 9px;
+  border: none;
+  border-right: 1px solid $color-border;
+  background: transparent;
+  font-size: 11px;
+  font-weight: 500;
+  color: $color-text-secondary;
+  cursor: pointer;
+
+  &:last-child {
+    border-right: none;
+  }
+}
+
+.modeActive {
+  background-color: $color-primary;
+  color: #ffffff;
+}
+
+.menuAnchor {
+  position: relative;
+}
+
+.popoverMenu {
+  position: absolute;
+  right: 0;
+  top: 32px;
+  z-index: $z-popover;
+  width: 280px;
+  max-height: 360px;
+  overflow-y: auto;
+  background-color: $color-surface;
+  border: 1px solid $color-border-strong;
+  border-radius: $radius-md;
+  box-shadow: $shadow-md;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  @include thin-scrollbar;
+}
+
+.menuRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 6px;
+  border-radius: $radius-sm;
+  font-size: 12px;
+  border: 1px solid transparent;
+
+  &:hover {
+    background-color: $color-surface-muted;
+  }
+}
+
+.menuRowDragging {
+  opacity: 0.5;
+}
+
+.menuRowDragOver {
+  border-top: 2px solid $color-primary;
+  background-color: $color-primary-light;
+}
+
+.dragHandle {
+  color: $color-text-muted;
+  cursor: grab;
+  flex-shrink: 0;
+}
+
+.tableContainer {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  @include thin-scrollbar;
+}
+
+.table {
+  width: max-content;
+  min-width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 12px;
+}
+
+.thead {
+  position: sticky;
+  top: 0;
+  z-index: 15;
+  background-color: $color-background;
+}
+
+.th {
+  position: relative;
+  padding: 7px 8px;
+  border-bottom: 2px solid $color-border-strong;
+  border-right: 1px solid $color-border;
+  text-align: left;
+  font-weight: 600;
+  color: $color-text-secondary;
+  background-color: $color-background;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.thPinned {
+  position: sticky;
+  z-index: 16;
+  background-color: $color-background;
+}
+
+.thPinnedRight {
+  border-left: 1px solid $color-border-strong;
+}
+
+.sortBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: none;
+  background: transparent;
+  padding: 0;
+  font-weight: 600;
+  color: inherit;
+  cursor: pointer;
+}
+
+.thInner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.colFilterBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border: none;
+  border-radius: $radius-sm;
+  background: transparent;
+  color: $color-text-muted;
+  cursor: pointer;
+  flex-shrink: 0;
+
+  &:hover {
+    background-color: $color-surface-muted;
+    color: $color-text-primary;
+  }
+}
+
+.colFilterBtnActive {
+  background-color: $color-primary-light;
+  color: $color-primary;
+
+  &:hover {
+    background-color: $color-primary-light;
+    color: $color-primary-hover;
+  }
+}
+
+.colFilterPopover {
+  position: fixed;
+  z-index: $z-popover + 10;
+  width: 240px;
+  background-color: $color-surface;
+  border: 1px solid $color-border-strong;
+  border-radius: $radius-md;
+  box-shadow: $shadow-lg;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.colFilterHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 600;
+  color: $color-text-secondary;
+}
+
+.colFilterSearch {
+  height: 28px;
+  padding: 0 8px;
+  border: 1px solid $color-border-strong;
+  border-radius: $radius-sm;
+  font-size: 12px;
+  width: 100%;
+  @include focus-ring;
+}
+
+.colFilterList {
+  max-height: 190px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  @include thin-scrollbar;
+}
+
+.colFilterOption {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 4px;
+  border-radius: $radius-sm;
+  font-size: 12px;
+  cursor: pointer;
+
+  &:hover {
+    background-color: $color-surface-muted;
+  }
+}
+
+.colFilterOptionLabel {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.colFilterOptionCount {
+  font-size: 11px;
+  color: $color-text-muted;
+}
+
+.colFilterFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid $color-border;
+  padding-top: 6px;
+}
+
+.resizer {
+  position: absolute;
+  right: 0;
+  top: 0;
+  height: 100%;
+  width: 5px;
+  cursor: col-resize;
+  user-select: none;
+  touch-action: none;
+
+  &:hover {
+    background-color: $color-primary;
+  }
+}
+
+.tr {
+  background-color: $color-surface;
+
+  &:hover {
+    background-color: #f8fafc;
+  }
+}
+
+.trSelected {
+  background-color: #f0fdf4;
+  &:hover {
+    background-color: #dcfce7;
+  }
+}
+
+.trConflict {
+  background-color: #fef2f2;
+  &:hover {
+    background-color: #fee2e2;
+  }
+}
+
+.trHighlighted {
+  outline: 2px solid $color-time-separator;
+  outline-offset: -2px;
+}
+
+.trSubjectHeader {
+  background-color: $color-surface-muted;
+  font-weight: 600;
+}
+
+.td {
+  padding: 6px 8px;
+  border-bottom: 1px solid $color-border;
+  border-right: 1px solid $color-border;
+  vertical-align: middle;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tdPinned {
+  position: sticky;
+  z-index: 5;
+  background-color: inherit;
+}
+
+.tdPinnedRight {
+  border-left: 1px solid $color-border-strong;
+}
+
+.detailRow {
+  background-color: $color-background;
+}
+
+.detailCell {
+  padding: 8px 14px;
+  border-bottom: 1px solid $color-border;
+}
+
+.ruleGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ruleItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  color: $color-text-primary;
+  padding: 3px 6px;
+  border-radius: $radius-sm;
+  background-color: $color-surface;
+  border: 1px solid $color-border;
+}

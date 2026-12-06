@@ -1,0 +1,21 @@
+# BUSINESS RULES — Course Schedule Planner
+
+- **BR-01**: Mỗi học phần (`subjectCode`) chỉ được chọn tối đa một nhóm/phân nhóm (`selectedGroupId`).
+- **BR-02**: Chọn nhóm mới cùng học phần tự động thay thế nhóm cũ trong `SelectionMap`.
+- **BR-03**: Chọn một nhóm đưa toàn bộ lịch học (`ScheduleOccurrence[]`) của nhóm lên Calendar.
+- **BR-04**: Bỏ chọn loại bỏ toàn bộ lịch học tương ứng khỏi Calendar.
+- **BR-05**: Cho phép người dùng chọn thủ công các nhóm khác học phần bị trùng lịch.
+- **BR-06**: Khoảng thời gian giao nhau thực sự (`occupancyCount >= 2`) phải hiển thị màu đỏ (`#EF4444`); phần không giao nhau giữ màu xanh (`#66CA88`).
+- **BR-07**: Tổng tín chỉ tính theo các học phần duy nhất đã chọn.
+- **BR-08**: Filter, Sorting, Expand/Collapse và chuyển chế độ bảng không làm mất Selection.
+- **BR-09**: Các Schedule Plan hoàn toàn độc lập, không chia sẻ mảng mutable.
+- **BR-10**: Tự động lưu Selection vào IndexedDB khi có thay đổi (có kiểm soát race condition).
+- **BR-11**: Khác ngày không bao giờ được coi là trùng lịch.
+- **BR-12**: Không tự suy diễn ngày nghỉ lễ nếu dữ liệu nguồn không cung cấp.
+- **BR-13**: Auto Scheduling không ghi đè Plan hiện tại khi chưa được người dùng bấm Áp dụng.
+- **BR-14**: Thay đổi Ranking Preferences không làm thay đổi Selection thủ công.
+- **BR-15**: Khi đánh giá khả năng tương thích/trùng lịch của một nhóm thay thế cùng học phần, phải loại nhóm đang chọn của học phần đó khỏi phép kiểm tra xung đột.
+- **BR-16**: Hover Preview không được làm thay đổi Selection.
+- **BR-17**: Các thao tác thay đổi Selection hỗ trợ Undo/Redo.
+- **BR-18**: Khi thay đổi hoặc bỏ chọn một nhóm đang bị khóa (`lockedGroupIds`), phải đồng bộ xóa khóa khỏi `lockedGroupIds` để không tồn tại khóa mồ côi.
+- **Kiểm tra nội bộ nhóm**: Phát hiện trường hợp một `CourseGroup` tự mâu thuẫn thời gian giữa các `ScheduleRule` bên trong chính nó.
